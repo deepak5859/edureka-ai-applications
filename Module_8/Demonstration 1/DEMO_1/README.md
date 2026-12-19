@@ -21,3 +21,13 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe approval_gate.py
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8531
 ```
+
+## How to Run (macOS/Linux)
+```bash
+cd "Module_8/Demonstration 1/DEMO_1"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.port 8531
+```
+
+Run Streamlit through the demo's `.venv` so the `langgraph` package is available. Do not launch `streamlit` with a system-level `streamlit` executable from a different Python environment.

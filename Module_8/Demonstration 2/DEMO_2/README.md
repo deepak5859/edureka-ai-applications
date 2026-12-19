@@ -22,3 +22,15 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe sqlite_checkpoint.py resume
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8532
 ```
+
+## How to Run (macOS/Linux)
+```bash
+cd "Module_8/Demonstration 2/DEMO_2"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python sqlite_checkpoint.py start
+.venv/bin/python sqlite_checkpoint.py resume
+.venv/bin/python -m streamlit run app.py --server.port 8532
+```
+
+Run Streamlit through the demo's `.venv` so `langgraph` and `langgraph-checkpoint-sqlite` are available. Do not launch `streamlit` with a system-level executable from a different Python environment.
