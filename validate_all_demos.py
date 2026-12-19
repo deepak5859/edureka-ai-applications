@@ -233,8 +233,19 @@ def run_orchestrated():
     # 1. Syntax check
     test_syntax()
 
+    def demo_python(demo_dir: Path):
+        candidates = [
+            demo_dir / ".venv" / "Scripts" / "python.exe",
+            demo_dir / ".venv" / "bin" / "python",
+            demo_dir / ".venv" / "bin" / "python3",
+        ]
+        for candidate in candidates:
+            if candidate.is_file():
+                return str(candidate)
+        return sys.executable
+
     # 2. Demo 1
-    d1_py = DEMO_1_DIR / ".venv" / "Scripts" / "python.exe"
+    d1_py = demo_python(DEMO_1_DIR)
     proc_d1 = subprocess.run([str(d1_py), str(__file__), "--demo", "1"], capture_output=True, text=True)
     print(proc_d1.stdout)
     if proc_d1.stderr:
@@ -243,7 +254,7 @@ def run_orchestrated():
                 print(f"  [STDERR D1] {err_line}")
 
     # 3. Demo 2
-    d2_py = DEMO_2_DIR / ".venv" / "Scripts" / "python.exe"
+    d2_py = demo_python(DEMO_2_DIR)
     proc_d2 = subprocess.run([str(d2_py), str(__file__), "--demo", "2"], capture_output=True, text=True)
     print(proc_d2.stdout)
     if proc_d2.stderr:
@@ -252,7 +263,7 @@ def run_orchestrated():
                 print(f"  [STDERR D2] {err_line}")
 
     # 4. Demo 3
-    d3_py = DEMO_3_DIR / ".venv" / "Scripts" / "python.exe"
+    d3_py = demo_python(DEMO_3_DIR)
     proc_d3 = subprocess.run([str(d3_py), str(__file__), "--demo", "3"], capture_output=True, text=True)
     print(proc_d3.stdout)
     if proc_d3.stderr:

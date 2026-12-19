@@ -1,0 +1,6 @@
+langchain
+langchain-openrouter
+langchain-tavily
+langchain-experimental
+python-dotenv
+streamlit

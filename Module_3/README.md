@@ -20,6 +20,21 @@ Open a notebook in VS Code and select the Python interpreter where `groq` and `i
 
 For live model calls, copy `.env.example` to `.env` in this folder and replace `your_groq_key_here` with your Groq API key. The notebooks read that local file or the `GROQ_API_KEY` environment variable. `.env` is ignored by Git; do not put a key in a notebook or commit it. The notebooks use Groq model `openai/gpt-oss-120b`.
 
+## LCEL structured joke generator
+
+The standalone [`Demonstration4/lcel_structured_joke_generator`](Demonstration4/lcel_structured_joke_generator) project uses LangChain Expression Language (LCEL) to generate a topic-based joke and parse it into a validated Pydantic model.
+
+From that project folder, install dependencies and configure `GROQ_API_KEY` in a copied `.env` file:
+
+```powershell
+cd "Module_3\Demonstration4\lcel_structured_joke_generator"
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m joke_generator "space exploration"
+```
+
+Omit the topic argument to enter one interactively. Run the offline unit test with `.\.venv\Scripts\python.exe -m unittest discover -s tests`.
+
 ## FastAPI extensions
 
 The separate [`FastAPI_Groq_Extensions`](FastAPI_Groq_Extensions/README.md) project extends the Module 2 FastAPI pattern with the same three Module 3 concepts. Each demo has a FastAPI backend and an interactive Swagger page. Start a demo with its `start_demo.ps1` script, then open the `/docs` URL listed in that project's README. The key is read from the configured Module 2 `.env` file or a project-local `.env`; it is not stored in the source files.
