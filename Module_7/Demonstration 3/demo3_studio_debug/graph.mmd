@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	order_status(order_status)
+	refund_policy(refund_policy)
+	shipping(shipping)
+	product_defect(product_defect)
+	other(other)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	classify -.-> order_status;
+	classify -.-> other;
+	classify -.-> product_defect;
+	classify -.-> refund_policy;
+	classify -.-> shipping;
+	order_status --> __end__;
+	other --> __end__;
+	product_defect --> __end__;
+	refund_policy --> __end__;
+	shipping --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
