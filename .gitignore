@@ -12,6 +12,12 @@
 *.ppt
 *.jpg
 *.jpeg
+*INSTRUCTOR_GUIDE.md
+*TEACHING_SCRIPT.md
+*Instructor_Script*.md
+*Learner_Script*.md
+*Code_Review_Guide*.md
+*Programmatic_Interrupt_Resume*.md
 
 # Python Virtual Environments
 .venv/
