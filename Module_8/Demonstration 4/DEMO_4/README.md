@@ -42,3 +42,15 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe consulting_hitl_cli.py
 .\.venv\Scripts\python.exe -m streamlit run hitl_app.py --server.port 8535
 ```
+
+## How to Run (macOS/Linux)
+```bash
+cd "Module_8/Demonstration 4/DEMO_4"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -v test_consulting_graph.py
+.venv/bin/python consulting_cli.py
+.venv/bin/python -m streamlit run app.py --server.port 8534
+```
+
+Run Streamlit through the demo's `.venv` so `langchain-core` and the other dependencies are available. Do not launch `streamlit` with a system-level executable from a different Python environment.

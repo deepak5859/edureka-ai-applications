@@ -21,3 +21,14 @@ $env:PYTHONIOENCODING = 'utf-8'
 .\.venv\Scripts\python.exe send_fanout.py
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8533
 ```
+
+## How to Run (macOS/Linux)
+```bash
+cd "Module_8/Demonstration 3/DEMO_3"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python send_fanout.py
+.venv/bin/python -m streamlit run app.py --server.port 8533
+```
+
+Run Streamlit through the demo's `.venv` so `langchain` and `langgraph` are available. Do not launch `streamlit` with a system-level executable from a different Python environment.
