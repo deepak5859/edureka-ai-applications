@@ -97,6 +97,17 @@
                 "reveal": "always",
                 "panel": "new"
             }
+        },
+        {
+            "label": "Module 10 Demo 1: Run MCP Server",
+            "type": "shell",
+            "command": "${workspaceFolder}/Module_10/Demonstration1/mcp_demo_1/.venv/bin/python",
+            "args": [
+                "${workspaceFolder}/Module_10/Demonstration1/mcp_demo_1/server.py"
+            ],
+            "isBackground": true,
+            "problemMatcher": [],
+            "group": "build"
         }
     ]
 }
